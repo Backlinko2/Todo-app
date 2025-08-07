@@ -5,21 +5,25 @@ export default function Login() {
   const [password, setPassword] = useState("");
 
   const handleLogin = async () => {
-    const res = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/login`, {
+  const res = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/login`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ username, password }),
+    credentials: "include", // ✅ VERY IMPORTANT for session/JWT cookie
+  });
 
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password }),
-    });
-    const data = await res.json();
-    if (data.token) {
-      localStorage.setItem("token", data.token);
-      alert("Login successful");
-      window.location.href = "/";
-    } else {
-      alert(data.message);
-    }
-  };
+  const data = await res.json();
+
+  if (res.ok) {
+    alert("Login successful");
+    window.location.href = "/";
+  } else {
+    alert(data.message || "Login failed");
+  }
+};
+
 
   return (
     <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-purple-500 via-pink-500 to-red-500">
