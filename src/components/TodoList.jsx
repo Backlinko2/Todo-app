@@ -8,7 +8,7 @@ export default function TodoList() {
   // Fetch tasks
   useEffect(() => {
     const token = localStorage.getItem("token");
-    fetch("http://localhost:5000/api/tasks", {
+    fetch("https://todo-app-backend-98xq.onrender.com/api/tasks", {
       headers: {
         Authorization: `Bearer ${token}`, // Always send Bearer
       },
